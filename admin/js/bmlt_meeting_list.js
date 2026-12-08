@@ -367,7 +367,6 @@
 			fill_extra_meetings([]);
 		}
 	};
-	test_root_server();
 	$("#extra_meetings_enabled").on("change", function () {
 		query_extra_meetings();
 	});
@@ -598,4 +597,5 @@
 	$('.bread-font-filter').change(function() {
 		$('#filter-fonts-form').submit();
 	})
+	test_root_server();
 });
