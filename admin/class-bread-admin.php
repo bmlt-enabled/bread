@@ -650,8 +650,8 @@ class Bread_Admin
             $this->bread->setOption('county_suffix', sanitize_text_field($_POST['county_suffix']));
             $this->bread->setOption('neighborhood_suffix', sanitize_text_field($_POST['neighborhood_suffix']));
             $this->bread->setOption('city_suffix', sanitize_text_field($_POST['city_suffix']));
-            $this->bread->setOption('meeting_template_content', wp_kses_post($_POST['meeting_template_content']));
-            $this->bread->setOption('additional_list_template_content', wp_kses_post($_POST['additional_list_template_content']));
+            $this->bread->setOption('meeting_template_content', wp_filter_post_kses($_POST['meeting_template_content']));
+            $this->bread->setOption('additional_list_template_content', wp_filter_post_kses($_POST['additional_list_template_content']));
             $this->bread->setOption('column_line', isset($_POST['column_line']));
             $this->bread->setOption(
                 'col_color',
