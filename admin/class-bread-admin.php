@@ -606,7 +606,7 @@ class Bread_Admin
             $this->bread->setOption('logging', isset($_POST['logging']));
             $this->bread->setOption('simpleTables', isset($_POST['simpleTables']));
             $this->bread->setOption('packTabledata', isset($_POST['packTabledata']));
-            $this->bread->setOption('front_page_content', wp_filter_post_kses($_POST['front_page_content']));
+            $this->bread->setOption('front_page_content', wp_kses_post(wp_unslash($_POST['front_page_content'])));
             $this->bread->setOption('front_page_line_height', $_POST['front_page_line_height']);
             $this->bread->setOption('front_page_font_size', floatval($_POST['front_page_font_size']));
             $this->bread->setOption('content_font_size', floatval($_POST['content_font_size']));
@@ -636,7 +636,7 @@ class Bread_Admin
             $this->bread->setOption('pageheader_fontsize', floatval($_POST['pageheader_fontsize']));
             $this->bread->setOption('pageheader_textcolor', sanitize_hex_color($_POST['pageheader_textcolor']));
             $this->bread->setOption('pageheader_backgroundcolor', sanitize_hex_color($_POST['pageheader_backgroundcolor']));
-            $this->bread->setOption('pageheader_content', wp_filter_post_kses($_POST['pageheader_content']));
+            $this->bread->setOption('pageheader_content', wp_kses_post(wp_unslash($_POST['pageheader_content'])));
             $this->bread->setOption('watermark', sanitize_text_field($_POST['watermark']));
             $this->bread->setOption('page_size', sanitize_text_field($_POST['page_size']));
             $this->bread->setOption('page_orientation', sanitize_text_field($_POST['page_orientation']));
@@ -650,15 +650,15 @@ class Bread_Admin
             $this->bread->setOption('county_suffix', sanitize_text_field($_POST['county_suffix']));
             $this->bread->setOption('neighborhood_suffix', sanitize_text_field($_POST['neighborhood_suffix']));
             $this->bread->setOption('city_suffix', sanitize_text_field($_POST['city_suffix']));
-            $this->bread->setOption('meeting_template_content', wp_filter_post_kses($_POST['meeting_template_content']));
-            $this->bread->setOption('additional_list_template_content', wp_filter_post_kses($_POST['additional_list_template_content']));
+            $this->bread->setOption('meeting_template_content', wp_kses_post(wp_unslash($_POST['meeting_template_content'])));
+            $this->bread->setOption('additional_list_template_content', wp_kses_post(wp_unslash($_POST['additional_list_template_content'])));
             $this->bread->setOption('column_line', isset($_POST['column_line']));
             $this->bread->setOption(
                 'col_color',
                 isset($_POST['col_color']) ?
                     sanitize_hex_color($_POST['col_color']) : '#bfbfbf'
             );
-            $this->bread->setOption('custom_section_content', wp_filter_post_kses($_POST['custom_section_content']));
+            $this->bread->setOption('custom_section_content', wp_kses_post(wp_unslash($_POST['custom_section_content'])));
             $this->bread->setOption('custom_section_line_height', floatval($_POST['custom_section_line_height']));
             $this->bread->setOption('custom_section_font_size', floatval($_POST['custom_section_font_size']));
             $this->bread->setOption(
