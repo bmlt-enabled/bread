@@ -514,13 +514,13 @@
 				return carry;
 			},
 			[
-				'<option value="" ' + select("") + '">Not Used</option>',
+				'<option value="" ' + select("") + '>Not Used</option>',
 				'<option value="@Virtual@" ' +
 					select("@Virtual@") +
-					'">Virtual Meetings</option>',
+					'>Virtual Meetings</option>',
 				'<option value="@F2F@" ' +
 					select("@F2F@") +
-					'">In-Person Meetings</option>',
+					'>In-Person Meetings</option>',
 			],
 		);
 		$("#additional_list_format_key").html(options.join(""));
