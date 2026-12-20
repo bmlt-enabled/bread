@@ -32,7 +32,7 @@ function Bread_meeting_list_setup_page_render(Bread_AdminDisplay $breadAdmin)
                 <p>In order to change the meeting information you can pass a dynamic custom query using &custom_query=, ensure you are using URL encoding.</p>
                 <p>You can also use any combinations of [querystring_custom_*], where * is any digit. You can then override that specific value using it in querystring as &querystring_custom_1= (for instance).</p>
                 <p>You can use any HTML characters, including line breaks.</p>
-                <p>Here is a video of it in action: <a target="_blank">https://bmlt.app/reusable-templates-with-bread-1-6-x/</a></p>
+                <p>Here is a video of it in action: <a href="https://bmltproject.org/reusable-templates-with-bread-1-6-x/" target="_blank" rel="noopener noreferrer">https://bmltproject.org/reusable-templates-with-bread-1-6-x/</a></p>
             </div>
             <h3 class="help-accordion">Extending Bread</h3>
             <div>
@@ -68,6 +68,9 @@ function Bread_meeting_list_setup_page_render(Bread_AdminDisplay $breadAdmin)
                     <li><b>Server Version:</b> <?php echo esc_html($_SERVER["SERVER_SOFTWARE"]); ?></li>
                     <li><b>Temporary Directory:</b> <?php echo esc_html(get_temp_dir()); ?></li>
                 </ul>
+                <u><?php esc_html_e('Support the BMLT Project', 'bread'); ?></u>
+                <p><?php esc_html_e('Bread is built and maintained by volunteers. Your donations help cover hosting, content delivery, and the other services that keep BMLT tools free for everyone who uses them.', 'bread'); ?></p>
+                <p><a href="<?php echo esc_url(Bread_Admin::DONATE_URL); ?>" target="_blank" rel="noopener noreferrer" class="button button-primary"><?php esc_html_e('Donate', 'bread'); ?></a></p>
             </div>
         </div>
     </div>

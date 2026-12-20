@@ -535,6 +535,7 @@ class Bread
         $this->loader->add_action("admin_init", $plugin_admin, "my_theme_add_editor_styles");
         $this->loader->add_action("wp_default_editor", $plugin_admin, "ml_default_editor");
         $this->loader->add_filter('tiny_mce_version', $plugin_admin, 'force_mce_refresh');
+        $this->loader->add_filter('plugin_row_meta', $plugin_admin, 'plugin_row_meta', 10, 2);
 
         // This is a public function.  nameetinglists.org wants to let people see each others settings.
         // It's OK now, since there is no more login stuff.

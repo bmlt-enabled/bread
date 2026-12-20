@@ -382,6 +382,8 @@ class Bread_Public
         $defaultConfig = (new ConfigVariables())->getDefaults();
         $defaultFontsConfig = (new FontVariables())->getDefaults();
         $mpdf_init_options = [
+                // Remote images (eg, logos) may have moved, and mPDF does not follow redirects by default.
+                'curlFollowLocation' => true,
                 'mode' => MPDF_MODE,
                 'tempDir' => $this->bread->temp_dir(),
                 'default_font_size' => 7,

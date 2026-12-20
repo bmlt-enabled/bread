@@ -8,7 +8,7 @@ use function DeepCopy\deep_copy;
 /**
  * Writes the contents of the meeting list as PDF.
  *
- * @link  https://bmlt.app
+ * @link  https://bmltproject.org
  * @since 2.8.0
  *
  * @package    Bread

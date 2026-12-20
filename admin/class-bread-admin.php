@@ -19,6 +19,7 @@ if (! defined('ABSPATH')) {
 include_once plugin_dir_path(__FILE__) . 'partials/_meeting_list_setup.php';
 class Bread_Admin
 {
+    const DONATE_URL = 'https://bmltproject.org/donate/';
 
     /**
      * The ID of this plugin.
@@ -58,6 +59,16 @@ class Bread_Admin
     public function get_bread_instance(): Bread
     {
         return $this->bread;
+    }
+    /**
+     * Add a "Donate" link to the plugin's row meta on the Plugins page.
+     */
+    public function plugin_row_meta(array $links, string $file): array
+    {
+        if (plugin_basename(dirname(__DIR__) . '/bmlt-meeting-list.php') === $file) {
+            $links[] = '<a href="' . esc_url(self::DONATE_URL) . '" target="_blank" rel="noopener noreferrer">' . esc_html__('Donate', 'bread') . '</a>';
+        }
+        return $links;
     }
     /**
      * Register the stylesheets for the admin area.
