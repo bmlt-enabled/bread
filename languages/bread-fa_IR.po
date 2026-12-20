@@ -29,6 +29,7 @@ msgid ""
 "                        <p><i>The Custom Content will print immediately "
 "after the meetings in the meeting list.</i></p>"
 msgstr ""
+"\n"
 "<p> محتوای سفارشی را می توان با متن ، گرافیک ، جداول ، کد کوتاه و غیره "
 "سفارشی کرد ."
 
@@ -55,6 +56,7 @@ msgid ""
 "                        <p><strong>Default Font Size</strong> can be changed "
 "for specific text.</p>"
 msgstr ""
+"\n"
 " صفحه اول را می توان با متن ، گرافیک ، جداول ، کد کوتاه و غیره سفارشی کرد ."
 
 #. string is number of cache entries deleted
@@ -592,12 +594,12 @@ msgstr ""
 "کنید."
 
 #. URI of the plugin
-msgid "https://bmlt.app"
-msgstr "https://bmlt.app"
+msgid "https://bmltproject.org"
+msgstr "https://bmltproject.org"
 
 #. Author URI of the plugin
-msgid "https://bmlt.app/"
-msgstr "https://bmlt.app/"
+msgid "https://bmltproject.org/"
+msgstr "https://bmltproject.org/"
 
 #: admin/partials/_bread_wizard.php:88
 msgid ""

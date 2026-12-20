@@ -7,7 +7,7 @@ if (! defined('ABSPATH')) {
  *
  * This file is used to markup the admin-facing aspects of the plugin.
  *
- * @link  https://bmlt.app
+ * @link  https://bmltproject.org
  * @since 2.8.0
  *
  * @package    Bread

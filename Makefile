@@ -1,5 +1,5 @@
 COMMIT := $(shell git rev-parse --short=8 HEAD)
-ZIP_FILENAME := $(or $(ZIP_FILENAME), $(shell echo "$${PWD\#\#*/}.zip"))
+ZIP_FILENAME := $(or $(ZIP_FILENAME), $(notdir $(CURDIR)).zip)
 BUILD_DIR := $(or $(BUILD_DIR),build)
 VENDOR_AUTOLOAD := vendor/autoload.php
 ZIP_FILE := build/bread.zip
@@ -39,3 +39,7 @@ lint: $(VENDOR_AUTOLOAD) ## PHP Lint
 .PHONY: lint-fix
 lint-fix: $(VENDOR_AUTOLOAD) ## PHP Lint Fix
 	vendor/squizlabs/php_codesniffer/bin/phpcbf
+
+.PHONY: dev
+dev:  ## Docker up
+	docker-compose up

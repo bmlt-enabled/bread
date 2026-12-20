@@ -5,7 +5,7 @@ if (! defined('ABSPATH')) {
 /**
  * Fired during plugin deactivation
  *
- * @link  https://bmlt.app
+ * @link  https://bmltproject.org
  * @since 2.8.0
  *
  * @package    Bread

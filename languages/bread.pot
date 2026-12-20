@@ -547,11 +547,11 @@ msgid "Hint: Type a group name, weekday or area to narrow down your choices."
 msgstr ""
 
 #. URI of the plugin
-msgid "https://bmlt.app"
+msgid "https://bmltproject.org"
 msgstr ""
 
 #. Author URI of the plugin
-msgid "https://bmlt.app/"
+msgid "https://bmltproject.org/"
 msgstr ""
 
 #: admin/partials/_bread_wizard.php:88
