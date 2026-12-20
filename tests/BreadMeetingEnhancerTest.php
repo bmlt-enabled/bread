@@ -14,7 +14,8 @@ final class BreadMeetingEnhancerTest extends TestCase
     }
     private function getFormatMgr($usedFormat, $lang, $bmlt)
     {
-        return new Bread_FormatsManager($this->getFormats($usedFormat), $lang, $bmlt);
+        $formats = $this->getFormats($usedFormat);
+        return new Bread_FormatsManager($formats, $lang, $bmlt);
     }
     public function testMeetingEnhancer()
     {

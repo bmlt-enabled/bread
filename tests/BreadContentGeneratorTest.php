@@ -105,7 +105,7 @@ final class BreadContentGeneratorTest extends TestCase
         $formats = $this->getFormats('berlin-formats-de');
         $formatMgr = new Bread_FormatsManager($formats, 'de', $bread->bmlt());
 
-        $generator = new Bread_ContentGenerator($this->createMock(Mpdf::class), $bread, [], $formatMgr);
+        $generator = new Bread_ContentGenerator($this->createStub(Mpdf::class), $bread, [], $formatMgr);
         $shortcodes = (new ReflectionProperty($generator, 'shortcodes'))->getValue($generator);
         foreach ($expected as $shortcode => $value) {
             assertEquals($value, $shortcodes[$shortcode], $shortcode);

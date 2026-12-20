@@ -3,6 +3,7 @@ class Bread
 {
     private array $options;
     private Bread_Bmlt $bmlt1;
+    private array $translate = array();
     function __construct($options)
     {
         if (! class_exists('WP_Filesystem_Direct')) {
@@ -13,12 +14,12 @@ class Bread
         $this->load_translations();
         if ($this->versionLessThan('2.11', $options)) {
             if (empty($options['service_bodies'])) {
+                $options['service_bodies'] = [];
                 for ($i = 1; $i <= 5; $i++) {
-                    if (isset($options['service_body_' . $i])) {
-                        $area_data = explode(',', $options['service_body_' . $i]);
-                        $options['service_bodies'][] = $area_data[1];
+                    $service_body = $options['service_body_' . $i] ?? 'Not Used';
+                    if ($service_body != '' && $service_body != 'Not Used') {
+                        $options['service_bodies'][] = explode(',', $service_body)[1];
                     }
-                    $options['service_bodies'][$i] = $options['service_body_' . $i];
                 }
             } else {
                 for ($i = 1; $i <= 5; $i++) {
