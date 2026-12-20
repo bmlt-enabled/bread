@@ -354,6 +354,7 @@ class Bread_ContentGenerator
             $mod_qs_ci = str_replace("]", "", str_replace("[", "", $querystring_custom_item));
             $data = str_replace($querystring_custom_item, (isset($_GET[$mod_qs_ci]) ? $_GET[$mod_qs_ci] : "NOT SET"), $data);
         }
+        $data = $this->wrapCenteredImages($data);
         $this->writeHTMLwithAdditionalMeetinglist($data);
         $this->mpdf->showWatermarkImage = false;
     }
@@ -373,6 +374,7 @@ class Bread_ContentGenerator
         $this->mpdf->SetDefaultBodyCSS('background-color', '#ffffff00');
         $data = $this->standard_shortcode_replacement('custom_section');
         //$this->mpdf->WriteHTML('td{font-size: ' . $this->options['custom_section_font_size'] . "pt;line-height:" . $this->options['custom_section_line_height'] . ';}', 1);
+        $data = $this->wrapCenteredImages($data);
         $this->writeHTMLwithAdditionalMeetinglist($data);
     }
     /**
@@ -532,6 +534,21 @@ class Bread_ContentGenerator
         } while ($count > 0);
         $data = preg_replace('/\s+,/i', ',', $data);
         return $data;
+    }
+    function wrapCenteredImages(string $html): string
+    {
+        return preg_replace_callback('~<img\b[^>]*>~i', function ($match) {
+            $tag = $match[0];
+
+            if (!preg_match('~\bclass\s*=\s*(?:"([^"]*)"|\'([^\']*)\'|([^\s>]+))~i', $tag, $classMatch)) {
+                return $tag;
+            }
+
+            $class = $classMatch[1] ?? $classMatch[2] ?? $classMatch[3] ?? '';
+            $classes = preg_split('/\s+/', trim($class));
+
+            return in_array('aligncenter', $classes, true) ? "<div class=\"aligncenter\" style=\"text-align: center;\">{$tag}</div>" : $tag;
+        }, $html);
     }
     /**
      * Generate the PDF of templates that also contain "additional lists" and format tables.
