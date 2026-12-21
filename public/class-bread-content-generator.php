@@ -136,6 +136,7 @@ class Bread_ContentGenerator
 
         );
         $this->addServiceBodyShortcodes();
+        $this->addCityListShortcodes();
         $this->shortcodes = apply_filters("Bread_Section_Shortcodes", $this->shortcodes, $this->bread->bmlt()->get_service_bodies(), $formatsManager->getFormatsUsed());
         if ($this->options['page_fold'] == 'half' || $this->options['page_fold'] == 'full') {
             @$this->mpdf->DefHTMLFooterByName('MyFooter', '<div style="text-align:center;font-size:' . $this->options['pagenumbering_font_size'] . 'pt;font-style: italic;">' . $this->options['nonmeeting_footer'] . '</div>');
@@ -199,6 +200,39 @@ class Bread_ContentGenerator
         $this->shortcodes['[service_body_description]'] = $this->shortcodes['[service_body_1_description]'];
         $this->shortcodes['[service_body_helpline]'] = $this->shortcodes['[service_body_1_helpline]'];
         $this->shortcodes['[service_body_url]'] = $this->shortcodes['[service_body_1_url]'];
+    }
+    /**
+     * Adds [city_list] (comma separated), [city_list_upper] (comma separated, upper case)
+     * and [city_list_lines] (one city per line): the distinct cities of the meetings on the list,
+     * in alphabetical order for the language of the meeting list.  Cities that differ only in
+     * upper/lower case are listed once, and meetings without a city are skipped.
+     */
+    private function addCityListShortcodes(): void
+    {
+        $cities = array();
+        foreach ($this->result_meetings as $meeting) {
+            $city = trim($this->get_field($meeting, 'location_municipality'));
+            if ($city === '') {
+                continue;
+            }
+            $key = mb_strtolower($city, 'UTF-8');
+            if (!isset($cities[$key])) {
+                $cities[$key] = $city;
+            }
+        }
+        $cities = array_values($cities);
+        $locale = $this->bread->getTranslateTable()[$this->options['weekday_language']]['LOCALE'] ?? 'en_US';
+        $collator = class_exists('Collator') ? collator_create($locale) : null;
+        if ($collator) {
+            $collator->setAttribute(Collator::NUMERIC_COLLATION, Collator::ON);
+            $collator->sort($cities);
+        } else {
+            usort($cities, 'strnatcasecmp');
+        }
+        $escape = fn(string $text): string => htmlspecialchars($text, ENT_QUOTES, 'UTF-8');
+        $this->shortcodes['[city_list]'] = $escape(implode(', ', $cities));
+        $this->shortcodes['[city_list_upper]'] = $escape(mb_strtoupper(implode(', ', $cities), 'UTF-8'));
+        $this->shortcodes['[city_list_lines]'] = implode('<br />', array_map($escape, $cities));
     }
     /**
      * Generates the contents of the meeting list.

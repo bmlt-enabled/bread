@@ -93,7 +93,43 @@ final class BreadContentGeneratorTest extends TestCase
             ]
         );
     }
-    public function doTest($config, $changes, $serviceBodiesJson, $expected): void
+    public function testCityListShortcodes()
+    {
+        $meetings = [
+            ['weekday_tinyint' => '1', 'start_time' => '19:00:00', 'location_municipality' => 'Potsdam'],
+            ['weekday_tinyint' => '2', 'start_time' => '19:00:00', 'location_municipality' => 'berlin '],
+            ['weekday_tinyint' => '3', 'start_time' => '19:00:00', 'location_municipality' => 'Berlin'],
+            ['weekday_tinyint' => '4', 'start_time' => '19:00:00', 'location_municipality' => ''],
+            ['weekday_tinyint' => '5', 'start_time' => '19:00:00'],
+            ['weekday_tinyint' => '6', 'start_time' => '19:00:00', 'location_municipality' => 'Österreich & Umland'],
+            ['weekday_tinyint' => '7', 'start_time' => '19:00:00', 'location_municipality' => 'Cottbus'],
+        ];
+        $this->doTest(
+            'berlin-booklet',
+            [],
+            'berlin-service-bodies',
+            [
+                '[city_list]' => 'berlin, Cottbus, Österreich &amp; Umland, Potsdam',
+                '[city_list_upper]' => 'BERLIN, COTTBUS, ÖSTERREICH &amp; UMLAND, POTSDAM',
+                '[city_list_lines]' => 'berlin<br />Cottbus<br />Österreich &amp; Umland<br />Potsdam',
+            ],
+            $meetings
+        );
+    }
+    public function testCityListShortcodesNoMeetings()
+    {
+        $this->doTest(
+            'berlin-booklet',
+            [],
+            'berlin-service-bodies',
+            [
+                '[city_list]' => '',
+                '[city_list_upper]' => '',
+                '[city_list_lines]' => '',
+            ]
+        );
+    }
+    public function doTest($config, $changes, $serviceBodiesJson, $expected, array $meetings = []): void
     {
         $options = $this->getConfiguration($config);
         foreach ($changes as $key => $value) {
@@ -105,7 +141,7 @@ final class BreadContentGeneratorTest extends TestCase
         $formats = $this->getFormats('berlin-formats-de');
         $formatMgr = new Bread_FormatsManager($formats, 'de', $bread->bmlt());
 
-        $generator = new Bread_ContentGenerator($this->createStub(Mpdf::class), $bread, [], $formatMgr);
+        $generator = new Bread_ContentGenerator($this->createStub(Mpdf::class), $bread, $meetings, $formatMgr);
         $shortcodes = (new ReflectionProperty($generator, 'shortcodes'))->getValue($generator);
         foreach ($expected as $shortcode => $value) {
             assertEquals($value, $shortcodes[$shortcode], $shortcode);

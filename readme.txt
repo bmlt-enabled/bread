@@ -6,7 +6,7 @@ Tags: meeting list, bmlt, narcotics anonymous, na
 Requires PHP: 8.1
 Requires at least: 6.2
 Tested up to: 7.2
-Stable tag: 2.11.5
+Stable tag: 2.11.6
 
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -51,10 +51,22 @@ Follow all these steps, keep in mind that once you start using bread, it's not g
 - Has its very own current meeting list link which can be shared across the web
 - Can use custom queries to a BMLT root server semantic interface.  This can be used by adding everything after ‘?switcher=GetSearchResults’ into the custom query box, for example ‘&services[]=1&services[]=3&services[]=5’ would result in querying service bodies 1, 3 and 5. A good place to build a custom query is by using the semantic interface of your bmlt server.
 
+= How do I list the cities that have meetings? =
+Use one of these shortcodes in the Front Page, the Custom Section or the page header.  They can also be inserted from the "City List" entry of the "Meeting List Shortcodes" dropdown in the editor.
+
+- `[city_list]` - the cities, separated by commas, for example "Atlanta, Decatur, Marietta"
+- `[city_list_upper]` - the same list in upper case, for example "ATLANTA, DECATUR, MARIETTA"
+- `[city_list_lines]` - one city per line
+
+Each city is listed once, in alphabetical order for the language of the meeting list.  The list is built from the city (location_municipality) of the meetings on the main meeting list, after the service bodies and custom query are applied.  Cities that differ only in upper/lower case are listed once, and meetings without a city are skipped.
+
 = How do I contribute?
 - Read here for more information: https://github.com/bmlt-enabled/bread/blob/main/contribute.md
 
 == Changelog ==
+
+= 2.11.6 =
+* Added [city_list], [city_list_upper] and [city_list_lines] shortcodes, which list the distinct cities of the meetings on the list, and a "City List" entry in the Meeting List Shortcodes dropdown.
 
 = 2.11.5 =
 * Fixed images missing from PDFs when the image URL redirects, such as the default NA logo.
